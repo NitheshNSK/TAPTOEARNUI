@@ -1,0 +1,49 @@
+/* components/LevelUpToast.css */
+.level-up-toast {
+  position: fixed;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.95);
+  background: transparent;
+  text-align: center;
+  z-index: 9999;
+  animation: popIn 0.6s ease-out, fadeOut 0.6s ease-in 2.4s forwards;
+}
+
+.toast-image {
+  width: 150px;
+  height: auto;
+  animation: bounce 0.8s ease;
+}
+
+.toast-text {
+  margin-top: -10px;
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 0 5px #000;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.9);
+  }
+}
+
+@keyframes bounce {
+  0% { transform: scale(0.9); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
