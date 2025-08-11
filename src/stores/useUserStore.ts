@@ -45,9 +45,3 @@ export interface UserProfile {
   rewardBalance: number;
   // other fields
 }
-
-interface UserStore {
-  profile: UserProfile | null;
-  setProfile: (p: UserProfile) => void;
-  // ...
-}

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import  { useState } from 'react';
 import HeaderBar from '../components/HeaderBar';
 import BottomNav from '../components/BottomNav';
 import EarningTab from '../components/earnings/EarningTab';

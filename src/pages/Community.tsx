@@ -1,4 +1,4 @@
-import React from 'react';
+//import React from 'react';
 import HeaderBar from '../components/HeaderBar';
 import BottomNav from '../components/BottomNav';
 

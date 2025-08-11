@@ -1,17 +1,21 @@
-import React, { useEffect, useState } from "react";
-import { useAccount } from "wagmi";
+import { useEffect, useState } from "react";
+import { useAccount, useDisconnect } from "wagmi";
 import { useAppKit } from "@reown/appkit/react";
 import { truncateAddress } from "../utils/addressUtils";
 import WalletListener from "./WalletListener";
 import { fetchProfile, fetchLevelConfigs } from "../api/user";
 import { useUserStore } from "../stores/useUserStore";
+import useAuthStore from "../stores/useAuthStore";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-hot-toast";
 
 const HeaderBar = () => {
   const { isConnected, address } = useAccount();
-  const { open } = useAppKit();
+  const { disconnect } = useDisconnect();
+  const {  } = useAppKit();
   const [menuOpen, setMenuOpen] = useState(false);
   const { profile, levels, setProfile, setLevels } = useUserStore();
+  const { logout, isAuthenticated } = useAuthStore();
   const displayAddress = address ? truncateAddress(address) : "Guest";
   const navigate = useNavigate();
   useEffect(() => {
@@ -19,7 +23,32 @@ const HeaderBar = () => {
 
     fetchProfile().then(setProfile).catch(console.error);
     fetchLevelConfigs().then(setLevels).catch(console.error);
-  }, [isConnected]);
+  }, [isConnected]);  
+  
+  // Handle logout
+  const handleLogout = async () => {
+    try {
+      // Clear user profile data
+      setProfile(null);
+      
+      // Disconnect wallet
+      await disconnect();
+      
+      // Clear auth store and localStorage
+      logout();
+      
+      // Show success message
+      toast.success("📦 Logged out successfully!");
+      
+      // Navigate to login page
+      navigate("/", { replace: true });
+      
+      console.log("✅ Logout completed");
+    } catch (error) {
+      console.error("❌ Logout error:", error);
+      toast.error("Error during logout. Please try again.");
+    }
+  };
 
   const currentLevel = levels.find((lvl) => lvl.level === profile?.level);
   const nextLevel = levels.find(
@@ -175,6 +204,17 @@ const HeaderBar = () => {
                   }}
                 >
                    Withdraw
+                </span>
+              </li>
+              <li className="border-t border-green-700 pt-3">
+                <span
+                  onClick={() => {
+                    handleLogout();
+                    setMenuOpen(false);
+                  }}
+                  className="text-red-400 hover:text-red-300 cursor-pointer"
+                >
+                  🚪 Logout
                 </span>
               </li>
             </ul>

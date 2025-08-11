@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import  { useEffect, useState } from 'react';
 import HeaderBar from '../components/HeaderBar';
 import BottomNav from '../components/BottomNav';
 import { fetchWithdrawLimits, postWithdrawRequest } from '../api/user';

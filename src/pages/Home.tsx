@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import  { useEffect } from 'react';
 import HeaderBar from '../components/HeaderBar';
 import BottomNav from '../components/BottomNav';
 import TapBody from '../components/TapBody';
